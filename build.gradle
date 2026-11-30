@@ -74,6 +74,9 @@ dependencies {
     compileOnly("me.shedaniel:RoughlyEnoughItems-default-plugin-fabric:${rei_version}") { transitive = false }
     compileOnly("dev.architectury:architectury-fabric:${architectury_version}") { transitive = false }
 
+    // Optional: Inventory Profiles Next annotations (runtime-retained, ignored when IPN is absent)
+    compileOnly("maven.modrinth:inventory-profiles-next:fabric-26.1-2.3.8") { transitive = false }
+
     compileOnly 'com.google.code.findbugs:jsr305:3.0.2'
 }
 

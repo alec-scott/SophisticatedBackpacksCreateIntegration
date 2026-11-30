@@ -12,6 +12,8 @@ import net.p3pp3rf1y.sophisticatedbackpackscreateintegration.backpack.OpenMounte
 import net.p3pp3rf1y.sophisticatedbackpackscreateintegration.common.MountedBackpackContainerMenu;
 import net.p3pp3rf1y.sophisticatedcore.client.gui.StorageScreenBase;
 
+// Inventory Profiles Next stands in for upstream's Inventory Tweaks Refoxed blacklist (no sorting of the mounted backpack)
+@org.anti_ad.mc.ipn.api.IPNIgnore
 public class MountedBackpackScreen extends StorageScreenBase<MountedBackpackContainerMenu> implements IBackpackScreen {
 	public static MountedBackpackScreen constructScreen(MountedBackpackContainerMenu screenContainer, Inventory inv, Component title) {
 		return new MountedBackpackScreen(screenContainer, inv, title);

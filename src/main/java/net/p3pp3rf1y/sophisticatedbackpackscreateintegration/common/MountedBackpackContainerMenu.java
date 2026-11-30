@@ -32,6 +32,8 @@ import net.p3pp3rf1y.sophisticatedcore.util.NoopStorageWrapper;
 import java.util.Optional;
 import java.util.UUID;
 
+// Inventory Profiles Next stands in for upstream's Inventory Tweaks Refoxed blacklist (no sorting of the mounted backpack)
+@org.anti_ad.mc.ipn.api.IPNIgnore
 public class MountedBackpackContainerMenu extends MountedStorageContainerMenuBase implements ISyncedContainer {
 	private final MountedBackpackContext context;
 	private ContainerContents.SettingsData lastLinkedSettingsData = null;

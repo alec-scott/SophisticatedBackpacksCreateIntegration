@@ -61,7 +61,7 @@ NBT (`ItemStack.OPTIONAL_CODEC` under `value`) and the schematic NBT (`BackpackB
 | JEI | `jei_mod_plugin` entrypoint `BackpackCreatePlugin` (annotation removed); exclusion areas and ghost ingredient handlers on the mounted screens, crafting transfer handler. Compiles, not run in game |
 | REI | `rei_client` entrypoint `BackpackCreateReiClientPlugin` (exclusion zones; the other two hooks were empty upstream). Compiles, not run in game |
 | Trash Slot | ported (`TrashSlotCompat` registers the mounted menu type with Core's compat), against the Trash Slot Fabric build Core uses |
-| Inventory Tweaks Refoxed | NeoForge only, sends an IMC (`blacklist-screen`) that has no Fabric equivalent, and no Fabric 26.1.2 build was found; package `compat/inventorytweaksrefoxed` excluded from compile (`disabledCompats` in `build.gradle`), source kept |
+| Inventory Tweaks Refoxed | No Fabric 26.1.2 build (Modrinth stops at 1.21.3); its IMC only blacklisted the mounted backpack menu from sorting. The pack uses Inventory Profiles Next instead: `@IPNIgnore` (runtime annotation, compile only `inventory-profiles-next:fabric-26.1-2.3.8`, harmless without IPN) on `MountedBackpackContainerMenu` and `MountedBackpackScreen` does the same. The upstream package stays excluded (`disabledCompats`), source kept |
 | EMI | upstream disabled it (`src/disabledcompats`), untouched |
 
 ## Log
