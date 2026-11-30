@@ -69,7 +69,15 @@ NBT (`ItemStack.OPTIONAL_CODEC` under `value`) and the schematic NBT (`BackpackB
 - 2026-11-30: branch created, Gradle build replaced with Loom, sources ported (Create Fly API, port layer, Fabric events).
   Compiles against the Backpacks jar built in the Backpacks repo (`-Psb_jar`), `./gradlew build` succeeds.
 - 2026-11-30: dev server boots (`Done`) with Core, Backpacks (local jar), Create Fly and this mod, no errors.
-- Not done in this pass: no client was started and nothing was run with Create Fly and a contraption.
+- Not done in the original port pass: no client was started.
+- 2026-11-30: contraption checked on the dedicated test server (Create Fly, creative motor, shaft, mechanical bearing, linear chassis
+  with a placed iron backpack beside it holding a magnet and an auto smelting upgrade, 4 iron ore, 4 coal, 3 diamonds). A backpack
+  next to a plain block is not part of a bearing contraption (needs glue or a chassis, as in Create). With the chassis it assembled:
+  the contraption entity lists the backpack as mounted storage of type `sophisticatedbackpacks:sophisticated_backpack` with its
+  uuid and upgrades, the upgrades kept ticking while it turned (smelting `burning`, the magnet took 7 cobblestone and 5 gravel from
+  items floating next to it), and after disassembly (motor removed) the backpack was back as a block (rotated 90 degrees) with the
+  same uuid, 4 iron ingots, 3 diamonds, the gravel and cobblestone, nothing duplicated or lost. Not tested: opening the mounted screen,
+  piston or train contraptions, repeated reassembly, schematics, multiplayer.
 
 ## TODO
 
