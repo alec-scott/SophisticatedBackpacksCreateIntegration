@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "id": "sophisticatedbackpackscreateintegration",
+  "version": "${version}",
+  "name": "Sophisticated Backpacks Create Integration",
+  "description": "Full Featured Sophisticated Backpacks on Create Contraptions.\\n\\nUnofficial Fabric 26.1.2 port, published with the author's permission for a private modpack.",
+  "authors": ["P3pp3rF1y"],
+  "contact": {
+    "sources": "https://github.com/P3pp3rF1y/SophisticatedBackpacksCreateIntegration",
+    "issues": "https://github.com/P3pp3rF1y/SophisticatedBackpacksCreateIntegration/issues"
+  },
+  "license": "All Rights Reserved",
+  "icon": "logo.png",
+  "environment": "*",
+  "entrypoints": {
+    "main": ["net.p3pp3rf1y.sophisticatedbackpackscreateintegration.SophisticatedBackpacksCreateIntegration"],
+    "client": ["net.p3pp3rf1y.sophisticatedbackpackscreateintegration.SophisticatedBackpacksCreateIntegrationClient"],
+    "jei_mod_plugin": ["net.p3pp3rf1y.sophisticatedbackpackscreateintegration.compat.recipeviewers.jei.BackpackCreatePlugin"],
+    "rei_client": ["net.p3pp3rf1y.sophisticatedbackpackscreateintegration.compat.recipeviewers.rei.BackpackCreateReiClientPlugin"]
+  },
+  "accessWidener": "sophisticatedbackpackscreateintegration.accesswidener",
+  "depends": {
+    "minecraft": "${minecraft_version}",
+    "fabricloader": ">=${fabric_loader_version}",
+    "fabric-api": ">=${fabric_api_version}",
+    "sophisticatedcore": ">=${sc_version}",
+    "sophisticatedbackpacks": ">=${sb_version}",
+    "create": "*",
+    "java": ">=25"
+  },
+  "suggests": { "jei": "*", "roughlyenoughitems": "*", "trashslot": "*" }
+}

@@ -5,7 +5,6 @@ import me.shedaniel.rei.api.client.plugins.REIClientPlugin;
 import me.shedaniel.rei.api.client.registry.screen.ExclusionZones;
 import me.shedaniel.rei.api.client.registry.screen.ScreenRegistry;
 import me.shedaniel.rei.api.client.registry.transfer.TransferHandlerRegistry;
-import me.shedaniel.rei.forge.REIPluginClient;
 import net.minecraft.client.renderer.Rect2i;
 import net.p3pp3rf1y.sophisticatedbackpackscreateintegration.client.MountedBackpackScreen;
 import net.p3pp3rf1y.sophisticatedbackpackscreateintegration.client.MountedBackpackSettingsScreen;
@@ -14,7 +13,6 @@ import java.util.ArrayList;
 import java.util.List;
 
 @SuppressWarnings("unused")
-@REIPluginClient
 public class BackpackCreateReiClientPlugin implements REIClientPlugin {
 	@Override
 	public void registerExclusionZones(ExclusionZones zones) {

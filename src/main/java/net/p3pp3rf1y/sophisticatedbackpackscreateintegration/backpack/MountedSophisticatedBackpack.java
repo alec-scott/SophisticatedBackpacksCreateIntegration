@@ -1,9 +1,11 @@
 package net.p3pp3rf1y.sophisticatedbackpackscreateintegration.backpack;
 
 import com.mojang.serialization.MapCodec;
-import com.simibubi.create.content.contraptions.AbstractContraptionEntity;
-import com.simibubi.create.content.contraptions.Contraption;
-import com.simibubi.create.content.contraptions.behaviour.MovementContext;
+import com.zurrtum.create.AllClientHandle;
+import com.zurrtum.create.content.contraptions.AbstractContraptionEntity;
+import com.zurrtum.create.content.contraptions.Contraption;
+import com.zurrtum.create.content.contraptions.behaviour.MovementContext;
+import net.fabricmc.fabric.api.networking.v1.PlayerLookup;
 import net.minecraft.client.Minecraft;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
@@ -19,10 +21,11 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplate;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
-import net.neoforged.neoforge.network.PacketDistributor;
-import net.neoforged.neoforge.transfer.ResourceHandler;
-import net.neoforged.neoforge.transfer.item.ItemResource;
-import net.neoforged.neoforge.transfer.transaction.Transaction;
+import net.p3pp3rf1y.sophisticatedcore.port.menu.PortMenus;
+import net.p3pp3rf1y.sophisticatedcore.port.net.PacketDistributor;
+import net.p3pp3rf1y.sophisticatedcore.port.transfer.ResourceHandler;
+import net.p3pp3rf1y.sophisticatedcore.port.transfer.item.ItemResource;
+import net.p3pp3rf1y.sophisticatedcore.port.transfer.transaction.Transaction;
 import net.p3pp3rf1y.sophisticatedbackpacks.backpack.BackpackBlock;
 import net.p3pp3rf1y.sophisticatedbackpacks.backpack.BackpackBlockEntity;
 import net.p3pp3rf1y.sophisticatedbackpacks.backpack.wrapper.BackpackLinkedStorageResolver;
@@ -30,6 +33,7 @@ import net.p3pp3rf1y.sophisticatedbackpacks.backpack.wrapper.BackpackWrapper;
 import net.p3pp3rf1y.sophisticatedbackpacks.backpack.wrapper.IBackpackWrapper;
 import net.p3pp3rf1y.sophisticatedbackpacks.backpack.wrapper.LinkedStorageBackpackWrapper;
 import net.p3pp3rf1y.sophisticatedbackpacks.init.ModDataComponents;
+import net.p3pp3rf1y.sophisticatedbackpackscreateintegration.client.ClientContraptionHelper;
 import net.p3pp3rf1y.sophisticatedbackpackscreateintegration.common.MountedBackpackContainerMenu;
 import net.p3pp3rf1y.sophisticatedbackpackscreateintegration.common.MountedBackpackContext;
 import net.p3pp3rf1y.sophisticatedbackpackscreateintegration.common.MountedBackpackSettingsContainerMenu;
@@ -136,13 +140,13 @@ public class MountedSophisticatedBackpack extends MountedStorageBase implements 
 	private boolean refreshRenderBlockEntity() {
 		Entity e = getEntity();
 		if (e instanceof AbstractContraptionEntity abstractContraptionEntity
-				&& abstractContraptionEntity.getContraption().getBlockEntityClientSide(localPos) instanceof BackpackBlockEntity backpackBe) {
+				&& AllClientHandle.INSTANCE.getBlockEntityClientSide(abstractContraptionEntity.getContraption(), localPos) instanceof BackpackBlockEntity backpackBe) {
 			backpackBe.setBackpack(getStorageStack());
 			StructureTemplate.StructureBlockInfo blockInfo = abstractContraptionEntity.getContraption().getBlocks().get(localPos);
 			if (blockInfo != null && blockInfo.state().getBlock() instanceof BackpackBlock) {
 				backpackBe.setBlockState(blockInfo.state());
 			}
-			abstractContraptionEntity.getContraption().invalidateClientContraptionStructure();
+			ClientContraptionHelper.invalidateClientContraptionStructure(abstractContraptionEntity.getContraption());
 			return true;
 		}
 		return false;
@@ -250,7 +254,7 @@ public class MountedSophisticatedBackpack extends MountedStorageBase implements 
 	}
 
 	public static OptionalInt openMenu(ServerPlayer player, MountedBackpackContext context) {
-		return player.openMenu(new SophisticatedMenuProvider((w, p, pl) -> createMenu(w, pl, context), context.getDisplayName(player), false),
+		return PortMenus.openMenu(player, new SophisticatedMenuProvider((w, p, pl) -> createMenu(w, pl, context), context.getDisplayName(player), false),
 				buffer -> context.toBuffer(buffer, player));
 	}
 
@@ -488,7 +492,9 @@ public class MountedSophisticatedBackpack extends MountedStorageBase implements 
 		}
 
 		setStackClean();
-		PacketDistributor.sendToPlayersTrackingEntity(entity, new MountedStorageUpdatePayload(entity.getId(), localPos, getStorageStack(), false));
+		MountedStorageUpdatePayload payload = new MountedStorageUpdatePayload(entity.getId(), localPos, getStorageStack(), false);
+		// NeoForge PacketDistributor.sendToPlayersTrackingEntity
+		PlayerLookup.tracking(entity).forEach(player -> PacketDistributor.sendToPlayer(player, payload));
 	}
 
 	public void setBlockRenderDirty() {

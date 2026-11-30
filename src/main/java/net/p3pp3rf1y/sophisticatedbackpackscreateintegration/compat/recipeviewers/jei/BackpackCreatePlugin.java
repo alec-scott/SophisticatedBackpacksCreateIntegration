@@ -1,7 +1,6 @@
 package net.p3pp3rf1y.sophisticatedbackpackscreateintegration.compat.recipeviewers.jei;
 
 import mezz.jei.api.IModPlugin;
-import mezz.jei.api.JeiPlugin;
 import mezz.jei.api.constants.RecipeTypes;
 import mezz.jei.api.gui.handlers.IGuiContainerHandler;
 import mezz.jei.api.helpers.IStackHelper;
@@ -25,7 +24,6 @@ import java.util.ArrayList;
 import java.util.List;
 
 @SuppressWarnings("unused")
-@JeiPlugin
 public class BackpackCreatePlugin implements IModPlugin {
 
 	@Override

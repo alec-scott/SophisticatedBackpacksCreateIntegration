@@ -1,13 +1,13 @@
 package net.p3pp3rf1y.sophisticatedbackpackscreateintegration.backpack;
 
-import com.simibubi.create.api.behaviour.movement.MovementBehaviour;
-import com.simibubi.create.content.contraptions.behaviour.MovementContext;
+import com.zurrtum.create.api.behaviour.movement.MovementBehaviour;
+import com.zurrtum.create.content.contraptions.behaviour.MovementContext;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.phys.Vec3;
 import net.p3pp3rf1y.sophisticatedcore.compat.create.ContraptionHelper;
 import org.jspecify.annotations.Nullable;
 
-public class SophisticatedBackpackMovementBehaviour implements MovementBehaviour {
+public class SophisticatedBackpackMovementBehaviour extends MovementBehaviour {
 	public static final SophisticatedBackpackMovementBehaviour INSTANCE = new SophisticatedBackpackMovementBehaviour();
 
 	private SophisticatedBackpackMovementBehaviour() {
